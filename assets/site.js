@@ -81,7 +81,7 @@
 
   // 2. The lid slides off, the apps drop in, the lid closes and locks.
   const locked = $('.locked'), L = {
-    caps: $$('.caps .head', locked), glow: $('.glow', locked), box: $('.box', locked), lid: $('.lid', locked),
+    caps: $$('.caps .head', locked), glow: $('.glow', locked), box: $('.box', locked), lid: $('.lid', locked), top: $('.lid .i-top', locked),
     apps: $$('.app', locked), shackle: $('.shackle', locked), pad: $('.pad', locked),
   };
   const SPOTS = [[-1.05, .1], [-.62, -.62], [-.06, -.92], [.8, -.84], [1.08, .2]];
@@ -91,7 +91,10 @@
     caption(L.caps[0], p, [-1, 0, .24, .3]);
     caption(L.caps[1], p, [.32, .38, .62, .67]);
     caption(L.caps[2], p, [.74, .8, 2, 3]);
-    L.lid.style.transform = `translate(${off * e * .62}px, ${-off * e * .5 - Math.sin(off * Math.PI) * e * .16}px) rotate(${off * 13}deg)`;
+    // Straight up until it clears the walls, then aside. Its edge only shows above them, as in the app.
+    const lift = ease(span(off, 0, .4)) * .22, slide = ease(span(off, .25, 1));
+    L.lid.style.transform = `translate(${slide * e * .62}px, ${-(lift + slide * .28) * e}px) rotate(${slide * 13}deg)`;
+    L.top.style.setProperty('--t', `${Math.min(.1, lift) * e / 5}px`);
     L.apps.forEach((app, i) => {
       const drop = span(p, .34 + i * .05, .46 + i * .05), [x, y] = SPOTS[i];
       const across = ease(clamp(drop * 1.7)), down = drop * drop;

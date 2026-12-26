@@ -115,7 +115,7 @@ footer a:hover { color: var(--text); }
 .wall.i-left { background: linear-gradient(135deg, #2bb7aa, #1f8f85); }
 .wall.i-right { background: linear-gradient(135deg, #7f4dc0, #653a9d); }
 .lid { left: 0; top: 0; width: 100%; height: 50%; }
-.lid .i-top { background: linear-gradient(135deg, #ff7a48, #f4602a); --t: calc(var(--e) * .02);
+.lid .i-top { background: linear-gradient(135deg, #ff7a48, #f4602a); --t: 0px; /* a fifth of the lid's visible thickness; none when it's shut, flush with the walls */
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), var(--t) var(--t) #c64b1b, calc(var(--t) * 2) calc(var(--t) * 2) #c64b1b, calc(var(--t) * 3) calc(var(--t) * 3) #c64b1b, calc(var(--t) * 4) calc(var(--t) * 4) #c64b1b, calc(var(--t) * 5) calc(var(--t) * 5) #c64b1b; }
 .app { left: 50%; top: 25%; width: calc(var(--e) * .4); height: calc(var(--e) * .4); margin: calc(var(--e) * -.2); border-radius: 26%; display: grid; place-items: center; box-shadow: 0 10px 26px rgba(0,0,0,.4); opacity: 0; }
 .app svg { width: 54%; height: 54%; fill: #fff; }
