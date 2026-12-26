@@ -58,8 +58,8 @@ footer a:hover { color: var(--text); }
 .caps { display: grid; gap: 48px; max-width: 700px; margin: 0 auto; padding: 40px 20px 100px; text-align: center; }
 .caps .head { position: static; padding: 0; }
 .motion .scene { position: relative; }
-.motion .turn { height: 640vh; }
-.motion .locked { height: 420vh; }
+.motion .turn { height: 310vh; }
+.motion .locked { height: 205vh; }
 .motion .stage { position: sticky; top: 0; height: max(100vh, 560px); padding: 0; }
 .motion .caps { display: contents; }
 .motion .caps .head { position: absolute; padding: 0 20px; opacity: 0; }
@@ -73,7 +73,7 @@ footer a:hover { color: var(--text); }
    Cube tab's cube and, with a lid for a top, by Cube Locked. --e is its edge. */
 .face {
   position: absolute; left: 0; top: 0; width: calc(var(--e) * .974); height: calc(var(--e) * .974); transform-origin: 0 0;
-  border-radius: 9.2%; border: 1px solid rgba(255,255,255,.18); transition: opacity .4s;
+  border-radius: 9.2%; border: 1px solid rgba(255,255,255,.18); transition: opacity .25s;
 }
 .face svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: #fff; }
 .face .min { opacity: .8; }
@@ -92,7 +92,7 @@ footer a:hover { color: var(--text); }
 @keyframes arrive { from { opacity: 0; transform: scale(.86); } }
 [data-side] .show .face { opacity: .35; }
 [data-side=top] .show .top, [data-side=left] .show .left, [data-side=right] .show .right { opacity: 1; }
-.show .face::after { content: ""; position: absolute; inset: -1px; border: 3px solid rgba(255,255,255,.9); border-radius: 9.2%; opacity: 0; transition: opacity .4s; }
+.show .face::after { content: ""; position: absolute; inset: -1px; border: 3px solid rgba(255,255,255,.9); border-radius: 9.2%; opacity: 0; transition: opacity .25s; }
 [data-side=top] .show .top::after, [data-side=left] .show .left::after, [data-side=right] .show .right::after { opacity: 1; }
 [data-lock] .cube { transform: scale(1.07); }
 .ring { position: absolute; width: calc(var(--e) * 2.656); height: calc(var(--e) * 2.656); margin: calc(var(--e) * -1.328); transform: rotate(-90deg); opacity: 0; }
@@ -161,7 +161,7 @@ footer a:hover { color: var(--text); }
 
 /* Quiet sections */
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-.know { padding: 140px 0; }
+.know { padding: 90px 0; }
 .know h2 { max-width: 12em; }
 .know > .wrap > p { margin: 18px 0 44px; color: var(--dim); max-width: 34em; font-size: 19px; }
 .cards { display: grid; grid-template-columns: 1.7fr 1fr; gap: 16px; }
@@ -183,9 +183,9 @@ footer a:hover { color: var(--text); }
 .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; list-style: none; padding: 0; text-align: center; font-size: 13px; color: var(--dim); }
 .days i { display: block; aspect-ratio: 1; border-radius: 32%; margin-bottom: 6px; background: #20202a; }
 .days b { display: block; height: 100%; border-radius: 32%; background: linear-gradient(135deg, #ff7a48, #f4602a); }
-.promise { padding: 100px 0 160px; }
+.promise { padding: 40px 0 90px; }
 .promise p { max-width: 900px; font-size: clamp(32px, 5.2vw, 60px); line-height: 1.14; font-weight: 800; letter-spacing: -.03em; }
-.end { padding: 60px 20px 150px; text-align: center; }
+.end { padding: 50px 20px 110px; text-align: center; }
 .end img { width: 112px; height: 112px; border-radius: 26px; margin-bottom: 28px; }
 .end p { color: var(--dim); margin: 16px auto 0; max-width: 30em; }
 
@@ -205,11 +205,11 @@ footer a:hover { color: var(--text); }
 @media (max-width: 760px) {
   .bar { height: 52px; }
   .head { inset: max(68px, 10.5 * var(--v)) 0 auto; } .head p { margin-top: 12px; }
-  .motion .turn { height: 540vh; } .motion .locked { height: 360vh; }
+  .motion .turn { height: 290vh; } .motion .locked { height: 195vh; }
   .actor, .stage > .glows { top: calc(62 * var(--v)); }
   .cards { grid-template-columns: 1fr; }
   .card { padding: 22px; border-radius: 24px; }
-  .know { padding: 90px 0; } .promise { padding: 70px 0 110px; }
+  .know { padding: 64px 0; } .promise { padding: 30px 0 70px; }
 }
 @media (max-width: 340px) { .brand { gap: 7px; } .bar nav { gap: 0; font-size: 14px; } .bar nav a { padding: 10px 7px; } }
 @media (max-width: 430px) { h2 { font-size: clamp(28px, 8.7vw, 36px); } }

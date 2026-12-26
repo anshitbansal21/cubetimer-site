@@ -56,13 +56,13 @@
     const { U, E, V } = T;
 
     caption(T.hero, p, [-1, 0, .02, .08]);
-    caption(T.caps[0], p, [.13, .17, .29, .32]);
-    caption(T.caps[1], p, [.33, .37, .51, .54]);
-    caption(T.caps[2], p, [.56, .6, .79, .82]);
-    caption(T.caps[3], p, [.85, .89, 2, 3]);
+    caption(T.caps[0], p, [.1, .13, .315, .335]);
+    caption(T.caps[1], p, [.335, .355, .545, .565]);
+    caption(T.caps[2], p, [.565, .585, .82, .84]);
+    caption(T.caps[3], p, [.84, .86, 2, 3]);
 
     // The side the phone rests on lights up. Before that, each one in turn.
-    const side = on === 1 ? 'left' : lean > .85 ? 'left' : p < .17 || p > .3 ? '' : p < .215 ? 'left' : p < .26 ? 'right' : 'top';
+    const side = on === 1 || lean > .85 ? 'left' : p < .14 || p > .305 ? '' : p < .195 ? 'left' : p < .25 ? 'right' : 'top';
     put(turn, '#side', side);
     put(turn, '#glow', GLOW[side] || 'orange');
     put(turn, '#lock', ring > 0 && on < 1 ? '1' : '');
@@ -100,7 +100,8 @@
     caps: $$('.caps .head', locked), box: $('.box', locked), give: $('.give', locked), hollow: $('.hollow', locked),
     lid: $('.lid', locked), slab: $('.slab', locked), shade: $('.shade', locked), apps: $$('.app', locked),
   };
-  // The lid is played, not scrubbed: it opens and shuts at the app's speed when the scroll reaches its moment.
+  // The lid is played, not scrubbed: it opens and shuts at the app's speed when the scroll reaches its moment. A fast
+  // scroll hurries it along, so it's never still open or shut when the next thing happens.
   const curve = (x1, y1, x2, y2) => (x) => {
     let a = 0, b = 1, t = x;
     const f = (u, p, q) => 3 * (1 - u) * (1 - u) * u * p + 3 * (1 - u) * u * u * q + u * u * u;
@@ -133,7 +134,7 @@
     }
     if (!lid.length) return;
     lid.time += dt;
-    const x = clamp(lid.time / lid.length);
+    const x = Math.max(clamp(lid.time / lid.length), to ? span(p, .05, .33) : p > .5 ? span(p, .68, .8) : span(-p, -.05, 0));
     lid.open = mix(lid.from, lid.to, (lid.to ? OPENING : CLOSING)(x));
     if (x === 1) { lid.open = lid.to; lid.length = 0; }
     drawLid();
@@ -149,9 +150,9 @@
     });
   };
   const drawLocked = (p) => {
-    caption(L.caps[0], p, [-1, 0, .26, .31]);
-    caption(L.caps[1], p, [.33, .38, .62, .66]);
-    caption(L.caps[2], p, [.71, .77, 2, 3]);
+    caption(L.caps[0], p, [-1, 0, .29, .315]);
+    caption(L.caps[1], p, [.315, .34, .665, .69]);
+    caption(L.caps[2], p, [.69, .715, 2, 3]);
     put(locked, '#glow', p > .05 && p < .68 ? 'purple' : 'orange');
     drawApps(p);
   };
