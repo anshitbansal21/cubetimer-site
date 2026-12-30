@@ -5,6 +5,16 @@
 // To stay smooth on phones: positions are measured once, not while scrolling; only transform and opacity change; a value
 // is written only when it's new; and nothing runs once a scene is off the screen or has come to rest.
 (() => {
+  // Nothing at the top says there's more below, so a hint appears when the page has rested there for a moment. It goes at
+  // the first scroll, and comes back if they return to the top and stop. Reduce Motion gets it too, without the bobbing.
+  const hint = document.querySelector('.hint');
+  let idle = 0;
+  const rest = () => {
+    hint.classList.remove('in'); clearTimeout(idle);
+    if (scrollY < 8) idle = setTimeout(() => hint.classList.add('in'), 1500);
+  };
+  addEventListener('scroll', rest, { passive: true }); rest();
+
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const root = document.documentElement;
   const $ = (s, el = document) => el.querySelector(s);
@@ -77,7 +87,8 @@
 
     at(T.cube, `scale(${mix(1, 128 * U / E, into).toFixed(4)})`);
     show(T.cube, 1 - on);
-    if (on < 1) at(T.lean, `perspective(${px(2 * E)}) rotateX(6deg) rotateY(${(14 * tilt * (1 - into) + 12 * Math.sin(into * Math.PI * 2)).toFixed(2)}deg)`);
+    // The pointer's tilt is gone before the cube starts to shrink, so on its way into the phone it only gets smaller.
+    if (on < 1) at(T.lean, `perspective(${px(2 * E)}) rotateX(6deg) rotateY(${(14 * tilt * (1 - span(p, 0, .03))).toFixed(2)}deg)`);
     put(T.ring, 'opacity', ring > 0 ? 1 : 0);
     put(T.circle, 'strokeDashoffset', (1 - ring).toFixed(4));
     put(T.circle, 'strokeWidth', (3 + 7 * ring).toFixed(2));
