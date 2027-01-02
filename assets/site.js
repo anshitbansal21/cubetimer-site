@@ -54,12 +54,11 @@
   //    picking it up pauses it. HomeCube.swift, SessionView.swift.
   const turn = $('.turn'), T = {
     hero: $('.hero', turn), caps: $$('.caps .head', turn), actor: $('.actor', turn), phone: $('.phone', turn), home: $('.home', turn),
-    cube: $('.show', turn), lean: $('.lean', turn), ring: $('.ring', turn), circle: $('.ring circle', turn),
+    cube: $('.show', turn), ring: $('.ring', turn), circle: $('.ring circle', turn),
     run: $('.run', turn), level: $('.level', turn), liquid: $('.liquid', turn), digits: $('.digits', turn), uses: $$('.digits use', turn),
     say: $('.say', turn),
   };
   const GLOW = { left: 'teal', right: 'purple' };
-  let tilt = 0, tiltGoal = 0;                                // the pointer stands in for tilting the phone
   const drawTurn = (p) => {
     const into = move(p, .015, .15), lean = move(p, .33, .42) - move(p, .84, .93), angle = -90 * lean;
     const ring = span(p, .43, .54), on = span(p, .55, .58), focused = span(p, .58, .82), paused = p > .84 && lean < .6;
@@ -85,10 +84,9 @@
     at(T.phone, `scale(${mix(1.45, 1, into).toFixed(4)})`);
     show(T.home, span(p, .1, .15) * (on < 1 ? 1 : 0));
 
+    // The cube is a flat drawing: only move or scale it. Turned in perspective it bends.
     at(T.cube, `scale(${mix(1, 128 * U / E, into).toFixed(4)})`);
     show(T.cube, 1 - on);
-    // The pointer's tilt is gone before the cube starts to shrink, so on its way into the phone it only gets smaller.
-    if (on < 1) at(T.lean, `perspective(${px(2 * E)}) rotateX(6deg) rotateY(${(14 * tilt * (1 - span(p, 0, .03))).toFixed(2)}deg)`);
     put(T.ring, 'opacity', ring > 0 ? 1 : 0);
     put(T.circle, 'strokeDashoffset', (1 - ring).toFixed(4));
     put(T.circle, 'strokeWidth', (3 + 7 * ring).toFixed(2));
@@ -196,7 +194,7 @@
     { el: card, from: .85, to: .25, draw: drawCard }, { el: $('.streak'), from: .85, to: .3, draw: drawDays },
     { el: line, from: .85, to: .3, draw: drawLine },
   ];
-  const [turning, locking] = parts;
+  const [, locking] = parts;
   let tall = 0, stage = 0;
   const goal = (part, y) => part.pin ? clamp((y - part.top) / (part.height - stage)) : clamp((tall * part.from - (part.top - y)) / (tall * (part.from - part.to)));
 
@@ -214,9 +212,6 @@
       part.now = !near || Math.abs(end - before) < .0002 ? end : mix(before, end, 1 - Math.exp(-dt / follow));
       if (part.now !== before || part.stale) { part.draw(part.now); part.stale = false; }
       if (part.now !== end) busy = true;
-    }
-    if (turning.on && turning.now < .15 && Math.abs(tiltGoal - tilt) > .002) {
-      tilt = mix(tilt, tiltGoal, 1 - Math.exp(-dt / 160)); drawTurn(turning.now); busy = true;
     }
     if (locking.on) {
       stepLid(locking.now, dt);
@@ -248,7 +243,6 @@
     drawLid(); wake();
   };
   addEventListener('scroll', wake, { passive: true });
-  if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) => { tiltGoal = e.clientX / innerWidth * 2 - 1; if (turning.on && turning.now < .15) wake(); }, { passive: true });
   // Only a change that moves things counts; a phone browser's bars sliding away doesn't.
   let size = '';
   const resized = () => { const now = `${innerWidth} ${innerHeight < 520} ${document.body.offsetHeight} ${$('.stage').offsetHeight}`; if (now !== size) { size = now; measure(); } else tall = innerHeight; };

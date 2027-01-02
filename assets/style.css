@@ -64,7 +64,7 @@ footer a:hover { color: var(--text); }
 .motion .caps { display: contents; }
 .motion .caps .head { position: absolute; padding: 0 20px; opacity: 0; }
 /* These get a layer of their own from the start. Making one mid-scroll costs a phone a frame. */
-.motion :is(.head, .actor, .phone, .show, .float, .lean, .cube, .run, .level, .liquid, .wave, .digits, .give, .lid, .slab, .app) { will-change: transform, opacity; }
+.motion :is(.head, .actor, .phone, .show, .float, .cube, .run, .level, .liquid, .wave, .digits, .give, .lid, .slab, .app) { will-change: transform, opacity; }
 .motion :is(.glows i, .home, .lockin, .ring, .say p, .hold, .hollow, .shade, .show .face, .pad svg) { will-change: opacity; }
 .motion .show .face::after { will-change: opacity; }
 .scene:not(.on) :is(.float, .wave i, .digits) { animation-play-state: paused; }
